@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inspection Review App</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Sample project</p>
+          <h1>Inspection review dashboard</h1>
+          <p class="lead">
+            Track upcoming inspections, owners, due dates, and review checklist items in one lightweight demo app.
+          </p>
+        </div>
+        <div class="summary-card" aria-live="polite">
+          <span class="summary-label">Open reviews</span>
+          <strong id="open-count">-</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Inspection filters">
+        <label for="status-filter">Filter by status</label>
+        <select id="status-filter">
+          <option value="all">All inspections</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="In progress">In progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>Current inspections</h2>
+          <p id="inspection-count">Loading inspections...</p>
+        </div>
+        <div id="inspection-list" class="inspection-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="inspection-card-template">
+      <article class="inspection-card">
+        <div class="card-header">
+          <div>
+            <p class="inspection-id"></p>
+            <h3></h3>
+          </div>
+          <span class="status"></span>
+        </div>
+        <dl class="metadata">
+          <div>
+            <dt>Location</dt>
+            <dd class="location"></dd>
+          </div>
+          <div>
+            <dt>Owner</dt>
+            <dd class="owner"></dd>
+          </div>
+          <div>
+            <dt>Due date</dt>
+            <dd class="due-date"></dd>
+          </div>
+        </dl>
+        <h4>Checklist</h4>
+        <ul class="checklist"></ul>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
