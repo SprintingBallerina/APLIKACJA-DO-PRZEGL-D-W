@@ -5,8 +5,6 @@ import json
 import logging
 from pathlib import Path
 
-import pandas as pd
-
 from models.project_data import ProjectData
 
 
@@ -50,8 +48,20 @@ class ExportManager:
             writer.writerows(rows)
 
     def _write_xlsx(self, path: Path, rows: list[dict[str, str]]) -> None:
+        try:
+            import pandas as pd
+        except ImportError as exc:
+            raise RuntimeError(
+                "pandas is required to export Excel files. Install the dependencies from requirements.txt."
+            ) from exc
+
         dataframe = pd.DataFrame(rows, columns=["Photos", "Description", "Notes"])
-        dataframe.to_excel(path, index=False, engine="openpyxl")
+        try:
+            dataframe.to_excel(path, index=False, engine="openpyxl")
+        except ImportError as exc:
+            raise RuntimeError(
+                "openpyxl is required to export Excel files. Install the dependencies from requirements.txt."
+            ) from exc
 
     def _write_markdown(self, path: Path, project: ProjectData) -> None:
         lines: list[str] = ["# Inspection Report", ""]

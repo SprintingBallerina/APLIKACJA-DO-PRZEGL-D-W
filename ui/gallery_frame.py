@@ -6,8 +6,6 @@ from pathlib import Path
 from tkinter import ttk
 from typing import Callable
 
-from PIL import Image, ImageTk, UnidentifiedImageError
-
 from models.photo_item import PhotoItem
 
 
@@ -126,9 +124,15 @@ class GalleryFrame(ttk.Frame):
 
     def _load_thumbnail(self, path: Path) -> ImageTk.PhotoImage:
         try:
+            from PIL import Image, ImageTk, UnidentifiedImageError
+
             with Image.open(path) as image:
                 image.thumbnail((100, 80))
                 thumbnail = image.copy()
+        except ImportError as exc:
+            raise RuntimeError(
+                "Pillow is required to render photo thumbnails. Install the dependencies from requirements.txt."
+            ) from exc
         except (UnidentifiedImageError, OSError, PermissionError) as exc:
             LOGGER.warning("Could not create thumbnail for %s: %s", path, exc)
             thumbnail = Image.new("RGB", (100, 80), color="#cccccc")

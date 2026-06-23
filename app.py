@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from tkinter import messagebox
 
-from ui.main_window import MainWindow
+
+def _show_error_dialog(title: str, message: str) -> bool:
+    try:
+        from tkinter import messagebox
+    except Exception:
+        return False
+
+    messagebox.showerror(title, message)
+    return True
 
 
 def configure_logging() -> None:
@@ -23,11 +30,14 @@ def configure_logging() -> None:
 def main() -> None:
     configure_logging()
     try:
+        from ui.main_window import MainWindow
+
         app = MainWindow()
         app.mainloop()
     except Exception as exc:
         logging.exception("Application crashed")
-        messagebox.showerror("Application error", f"Unexpected error:\n{exc}")
+        if not _show_error_dialog("Application error", f"Unexpected error:\n{exc}"):
+            raise
 
 
 if __name__ == "__main__":

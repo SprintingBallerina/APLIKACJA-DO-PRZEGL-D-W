@@ -6,8 +6,6 @@ from pathlib import Path
 from tkinter import ttk
 from typing import Callable
 
-from PIL import Image, ImageTk, UnidentifiedImageError
-
 from models.photo_item import PhotoItem
 
 
@@ -53,8 +51,14 @@ class PreviewFrame(ttk.Frame):
 
         path = Path(self.photo.path)
         try:
+            from PIL import Image, ImageTk, UnidentifiedImageError
+
             with Image.open(path) as image:
                 image = image.copy()
+        except ImportError as exc:
+            raise RuntimeError(
+                "Pillow is required to render photo previews. Install the dependencies from requirements.txt."
+            ) from exc
         except (UnidentifiedImageError, OSError, PermissionError) as exc:
             LOGGER.warning("Could not preview image %s: %s", path, exc)
             self.preview_label.configure(text=f"Could not open image:\n{path.name}", image="")

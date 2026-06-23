@@ -3,8 +3,6 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from PIL import Image, UnidentifiedImageError
-
 from models.photo_item import PhotoItem
 
 
@@ -72,9 +70,15 @@ class PhotoManager:
 
     def _is_readable_image(self, path: Path) -> bool:
         try:
+            from PIL import Image, UnidentifiedImageError
+
             with Image.open(path) as image:
                 image.verify()
             return True
+        except ImportError as exc:
+            raise RuntimeError(
+                "Pillow is required to load image folders. Install the dependencies from requirements.txt."
+            ) from exc
         except (UnidentifiedImageError, OSError, PermissionError) as exc:
             warning = f"{path.name}: {exc}"
             self.load_warnings.append(warning)
