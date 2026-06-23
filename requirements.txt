@@ -1,0 +1,9 @@
+Pillow
+SpeechRecognition
+faster-whisper
+openai-whisper
+sounddevice
+scipy
+pandas
+openpyxl
+tkinterdnd2
